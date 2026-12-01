@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EngAI Group — Global AI Ecosystem</title>
-<meta name="description" content="EngAI Group 是全球 AI 应用集团。21 个产品，覆盖影视创作、企业运营、开发工具与个人生活全场景。">
+<meta name="description" content="EngAI Group is a global AI group. 21 products across media creation, enterprise operations, development tooling and everyday life.">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   :root {
@@ -22,7 +22,7 @@
   html { scroll-behavior:smooth; }
   body {
     background:var(--bg); color:var(--white);
-    font-family:"SF Pro Display","Segoe UI Variable","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-family:"SF Pro Display","Segoe UI Variable","Segoe UI","PingFang SC","Hiragino Sans","Yu Gothic","Malgun Gothic","Microsoft YaHei UI","Microsoft YaHei",system-ui,-apple-system,sans-serif;
     overflow-x:hidden; -webkit-font-smoothing:antialiased;
     text-rendering:optimizeLegibility; font-feature-settings:"kern" 1,"liga" 1;
   }
@@ -55,6 +55,40 @@
     color:#fff; text-decoration:none; font-size:12.5px; letter-spacing:.03em; transition:all .25s;
   }
   .nav-btn:hover { background:var(--red); border-color:var(--red); }
+
+  /* ---------- 语言切换 ---------- */
+  .nav-right { display:flex; align-items:center; gap:12px; }
+  .lang { position:relative; }
+  .lang-btn {
+    display:flex; align-items:center; gap:7px; padding:8px 12px;
+    border:1px solid var(--line); border-radius:99px; background:transparent;
+    color:var(--gray); font-family:inherit; font-size:11px; font-weight:500;
+    letter-spacing:.12em; text-transform:uppercase; cursor:pointer;
+    transition:color .25s, border-color .25s;
+  }
+  .lang-btn:hover { color:#fff; border-color:rgba(255,255,255,.22); }
+  .lang-btn svg { width:9px; height:9px; fill:none; stroke:currentColor; stroke-width:2; transition:transform .25s; }
+  .lang.open .lang-btn { color:#fff; border-color:rgba(255,255,255,.22); }
+  .lang.open .lang-btn svg { transform:rotate(180deg); }
+  .lang-menu {
+    position:absolute; top:calc(100% + 10px); right:0; min-width:164px;
+    background:rgba(10,10,13,.97);
+    border:1px solid var(--line); border-radius:12px; padding:6px;
+    box-shadow:0 24px 60px rgba(0,0,0,.65);
+    opacity:0; visibility:hidden; transform:translateY(-6px);
+    transition:opacity .22s, transform .22s, visibility .22s; z-index:120;
+  }
+  .lang.open .lang-menu { opacity:1; visibility:visible; transform:translateY(0); }
+  .lang-menu button {
+    display:flex; align-items:center; justify-content:space-between; width:100%;
+    padding:9px 11px; border:0; border-radius:7px; background:transparent;
+    color:var(--gray); font-family:inherit; font-size:12.5px; cursor:pointer;
+    text-align:left; transition:background .2s, color .2s;
+  }
+  .lang-menu button:hover { background:rgba(255,255,255,.05); color:#fff; }
+  .lang-menu button.on { background:rgba(200,16,46,.12); color:#fff; }
+  .lang-menu button .code { font-size:9.5px; letter-spacing:.14em; color:var(--gray-2); }
+  .lang-menu button.on .code { color:#ff8291; }
 
   /* ---------- 首屏 ---------- */
   .hero {
@@ -305,6 +339,8 @@
     .stats-band { padding:48px 20px; gap:24px; }
     .f-top { grid-template-columns:1fr; gap:28px; }
     .hero-line { font-size:9.5px; letter-spacing:.14em; }
+    .hero h1 { font-size:clamp(34px,10.5vw,50px); }
+    .nav-btn { display:none; }
   }
 </style>
 </head>
@@ -314,27 +350,45 @@
 
 <nav>
   <div class="logo"><img src="engai-icon-1024.png" alt="EngAI Group"><span class="wordmark">Eng<span class="ai">AI</span><span class="grp">Group</span></span></div>
-  <div class="nav-links"><a href="#products">产品</a><a href="#global">全球</a><a href="#values">理念</a><a href="#contact">联系</a></div>
-  <a href="#contact" class="nav-btn">开始使用</a>
+  <div class="nav-links"><a href="#products" data-i18n="nav.products">Products</a><a href="#global" data-i18n="nav.global">Global</a><a href="#values" data-i18n="nav.values">Principles</a><a href="#contact" data-i18n="nav.contact">Contact</a></div>
+  <div class="nav-right">
+    <div class="lang" id="lang">
+      <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Switch language">
+        <span id="langCur">EN</span>
+        <svg viewBox="0 0 12 12"><path d="M2.6 4.6L6 8l3.4-3.4"/></svg>
+      </button>
+      <div class="lang-menu" id="langMenu" role="listbox">
+        <button data-lang="en" class="on"><span class="nm">English</span><span class="code">EN</span></button>
+        <button data-lang="zh"><span class="nm">Chinese</span><span class="code">ZH</span></button>
+        <button data-lang="ja"><span class="nm">Japanese</span><span class="code">JA</span></button>
+        <button data-lang="ko"><span class="nm">Korean</span><span class="code">KO</span></button>
+        <button data-lang="es"><span class="nm">Spanish</span><span class="code">ES</span></button>
+        <button data-lang="fr"><span class="nm">French</span><span class="code">FR</span></button>
+        <button data-lang="de"><span class="nm">German</span><span class="code">DE</span></button>
+        <button data-lang="ru"><span class="nm">Russian</span><span class="code">RU</span></button>
+      </div>
+    </div>
+    <a href="#contact" class="nav-btn" data-i18n="nav.cta">Get Started</a>
+  </div>
 </nav>
 
 <div class="hero">
   <img src="engai-icon-1024.png" alt="EngAI Group" class="hero-logo">
-  <div class="hero-tag">EngAI Group · Global AI Ecosystem</div>
-  <h1>一个引擎<br><span class="red">无限智能</span></h1>
-  <p>EngAI Group 是全球 AI 应用集团。从对话到创作，从代理到云——我们正在构建下一代智能基础设施。</p>
+  <div class="hero-tag" data-i18n="hero.tag">EngAI Group · Global AI Ecosystem</div>
+  <h1><span data-i18n="hero.h1a">One engine</span><br><span class="red" data-i18n="hero.h1b">infinite intelligence</span></h1>
+  <p data-i18n="hero.desc">EngAI Group is a global AI group. From conversation to creation, from agents to cloud — we are building the next generation of intelligent infrastructure.</p>
   <div class="hero-btns">
-    <a href="#products" class="btn-red">探索产品</a>
-    <a href="#contact" class="btn-ghost">联系我们 →</a>
+    <a href="#products" class="btn-red" data-i18n="hero.btn1">Explore Products</a>
+    <a href="#contact" class="btn-ghost" data-i18n="hero.btn2">Contact Us →</a>
   </div>
-  <div class="hero-line"><b>21</b> 产品 · <b>4</b> 全球节点 · <b>24×7</b> 全自动运维</div>
+  <div class="hero-line" data-i18n="hero.line"><b>21</b> Products · <b>4</b> Global Nodes · <b>24×7</b> Autonomous Ops</div>
 </div>
 
 <section id="products">
   <div class="sec-head reveal">
     <div class="sec-label">Ecosystem</div>
-    <h2 class="sec-title">全栈AI产品矩阵</h2>
-    <p class="sec-desc">21 个产品，覆盖影视创作、企业运营、开发工具与个人生活全场景。</p>
+    <h2 class="sec-title" data-i18n="prod.title">Full-Stack AI Product Matrix</h2>
+    <p class="sec-desc" data-i18n="prod.desc">21 products across media creation, enterprise operations, development tooling and everyday life.</p>
   </div>
 
   <div class="products">
@@ -342,167 +396,167 @@
     <!-- 核心 -->
     <div class="p-card core reveal">
       <div class="core-left">
-        <div class="core-eye">核心产品 · Core Product</div>
+        <div class="core-eye" data-i18n="core.eye">Core Product</div>
         <h3>EngAI Bot</h3>
-        <div class="tag">Enterprise OS · 7×24</div>
-        <p>真正的企业全能助手。全自动运维团队 24 小时在线，覆盖办公、开发、电影、MV、短视频、客服、销售与 OPC 智能员工。</p>
+        <div class="tag" data-i18n="core.tag">Enterprise OS · 7×24</div>
+        <p data-i18n="core.desc">The enterprise all-rounder. A fully automated operations team online 24/7 — office, development, film, MV, short video, customer service, sales and OPC digital staff.</p>
       </div>
       <div class="core-chips">
-        <span class="hot">7×24 全自动运维</span>
-        <span>办公自动化</span>
-        <span>应用开发</span>
-        <span>影视制作</span>
-        <span>短视频生产</span>
-        <span>智能客服</span>
-        <span>销售拓客</span>
-        <span>OPC 智能员工</span>
+        <span class="hot" data-i18n="core.c1">24/7 Autonomous Ops</span>
+        <span data-i18n="core.c2">Office Automation</span>
+        <span data-i18n="core.c3">App Development</span>
+        <span data-i18n="core.c4">Film Production</span>
+        <span data-i18n="core.c5">Short Video</span>
+        <span data-i18n="core.c6">Customer Service</span>
+        <span data-i18n="core.c7">Sales Growth</span>
+        <span data-i18n="core.c8">OPC Digital Staff</span>
       </div>
     </div>
 
     <!-- 01 -->
-    <div class="pg reveal"><span class="n">01</span><span class="t">内容与视听创作</span></div>
+    <div class="pg reveal"><span class="n">01</span><span class="t" data-i18n="g1">Media &amp; Audiovisual Creation</span></div>
 
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.8"/><path d="M7.5 5.5v13M16.5 5.5v13M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/></svg></div>
       <h3>MLTV Move</h3>
-      <div class="tag">AI Drama · 影视剧组</div>
-      <p>AI 漫剧。内置专业影视剧组 AGENT，剧本、分镜到成片全流程自动推进。</p>
+      <div class="tag" data-i18n="m1.t">AI Drama · Film Crew</div>
+      <p data-i18n="m1.d">AI comic drama. A built-in professional film crew agent runs script, storyboards and final cut end to end.</p>
     </div>
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.4 5.4a9.4 9.4 0 0 0 0 13.2M18.6 5.4a9.4 9.4 0 0 1 0 13.2"/></svg></div>
       <h3>MLTV Video</h3>
-      <div class="tag">AI Media Ops</div>
-      <p>AI 全媒运营团队。内容生产、分发与数据回收，组成一条流水线。</p>
+      <div class="tag" data-i18n="m2.t">AI Media Ops</div>
+      <p data-i18n="m2.d">AI full-media operations team. Production, distribution and data feedback in one pipeline.</p>
     </div>
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.6l5.6 3.4-5.6 3.4z"/></svg></div>
-      <h3>MV 大师</h3>
-      <div class="tag">One-Click MV</div>
-      <p>选歌即出画面，自动卡点与转场，几分钟交付一条完整 MV。</p>
+      <h3 data-i18n="m3.n">MV Master</h3>
+      <div class="tag" data-i18n="m3.t">One-Click MV</div>
+      <p data-i18n="m3.d">Pick a song, get the visuals. Beat-synced cuts and transitions deliver a finished MV in minutes.</p>
     </div>
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="2.8" y="6.6" width="12.4" height="10.8" rx="2"/><path d="M15.2 10l5-2.6v9.2l-5-2.6z"/></svg></div>
       <h3>EngAI Studio</h3>
-      <div class="tag">AI Live Studio</div>
-      <p>AI 全能直播平台。数字人开播、脚本、实时互动与多平台分发一体完成。</p>
+      <div class="tag" data-i18n="m4.t">AI Live Studio</div>
+      <p data-i18n="m4.d">An all-in-one AI live platform: digital host, scripts, real-time interaction and multi-platform distribution.</p>
     </div>
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="6.2" cy="7" r="2.4"/><circle cx="6.2" cy="17" r="2.4"/><path d="M8.1 8.6L20 18M8.1 15.4L20 6"/></svg></div>
       <h3>Claudecut</h3>
-      <div class="tag">Auto Editing</div>
-      <p>自动剪辑。素材进、成片出，剪辑节奏与转场自动匹配。</p>
+      <div class="tag" data-i18n="m5.t">Auto Editing</div>
+      <p data-i18n="m5.d">Auto editing. Footage in, finished cut out — pacing and transitions matched automatically.</p>
     </div>
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M3 7.5a1.6 1.6 0 0 1 1.6-1.6h4l2 2h7.8a1.6 1.6 0 0 1 1.6 1.6v9.4a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 18.9z"/></svg></div>
-      <h3>LG 素材平台</h3>
-      <div class="tag">Free Assets · Skill</div>
-      <p>免费素材 SKILL。海量可商用素材与调用技能，随取随用。</p>
+      <h3 data-i18n="m6.n">LG Assets</h3>
+      <div class="tag" data-i18n="m6.t">Free Assets · Skill</div>
+      <p data-i18n="m6.d">A free, commercial-ready asset library plus a callable skill. Grab what you need, use it instantly.</p>
     </div>
 
     <!-- 02 -->
-    <div class="pg reveal"><span class="n">02</span><span class="t">企业智能与自动化</span></div>
+    <div class="pg reveal"><span class="n">02</span><span class="t" data-i18n="g2">Enterprise Intelligence &amp; Automation</span></div>
 
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="5.6" r="1.8"/><circle cx="19" cy="5.6" r="1.8"/><circle cx="5" cy="18.4" r="1.8"/><circle cx="19" cy="18.4" r="1.8"/><path d="M6.3 7l3.2 3M17.7 7l-3.2 3M6.3 17l3.2-3M17.7 17l-3.2-3"/></svg></div>
       <h3>EngAI Harness</h3>
-      <div class="tag">Agent Harness</div>
-      <p>智能 Agent 框架。把工具、记忆与执行编排成一条可复用的稳定链路。</p>
+      <div class="tag" data-i18n="e1.t">Agent Harness</div>
+      <p data-i18n="e1.d">The agent framework. Tools, memory and execution orchestrated into one reusable, stable pipeline.</p>
     </div>
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M4 20V13M9.3 20v-5.4M14.6 20v-8.6M20 20V7.6"/><path d="M3.2 20h17.6"/></svg></div>
-      <h3>LY 运营平台</h3>
-      <div class="tag">Operations Expert</div>
-      <p>运营专家。活动、投放、增长与复盘的标准化运营台。</p>
+      <h3 data-i18n="e2.n">LY Ops</h3>
+      <div class="tag" data-i18n="e2.t">Operations Expert</div>
+      <p data-i18n="e2.d">The operations workspace. Campaigns, media buying, growth and performance reviews, standardized.</p>
     </div>
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="6.4" y="6.4" width="11.2" height="11.2" rx="1.6"/><path d="M10.4 6.4V3.6M13.6 6.4V3.6M10.4 20.4v-2.8M13.6 20.4v-2.8M6.4 10.4H3.6M6.4 13.6H3.6M20.4 10.4h-2.8M20.4 13.6h-2.8"/></svg></div>
       <h3>LoongAI</h3>
-      <div class="tag">Multi-Agent Dev</div>
-      <p>超强多 AGENT 开发团队。一句话组建团队，并行攻坚复杂工程。</p>
+      <div class="tag" data-i18n="e3.t">Multi-Agent Dev</div>
+      <p data-i18n="e3.d">A powerhouse multi-agent development team. One sentence builds the team, attacking hard engineering in parallel.</p>
     </div>
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.4"/><path d="M12 1.6v3.6M12 18.8v3.6M1.6 12h3.6M18.8 12h3.6"/></svg></div>
-      <h3>行家 HANGJIA</h3>
-      <div class="tag">Industry Expert</div>
-      <p>你的行业专家。垂直领域的知识、判断与方案，随问随答。</p>
+      <h3 data-i18n="e4.n">HANGJIA</h3>
+      <div class="tag" data-i18n="e4.t">Industry Expert</div>
+      <p data-i18n="e4.d">Your industry expert. Vertical-domain knowledge, judgment and proposals, on demand.</p>
     </div>
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M4.4 12a7.6 7.6 0 0 1 13-5.4M19.6 12a7.6 7.6 0 0 1-13 5.4"/><path d="M17.6 3.4v3.6h-3.6M6.4 20.6v-3.6h3.6"/></svg></div>
       <h3>OpsPilot</h3>
-      <div class="tag">SaaS Growth Ops</div>
-      <p>SaaS 运维助手。平台自动推广与运维，增长动作自动跑起来。</p>
+      <div class="tag" data-i18n="e5.t">SaaS Growth Ops</div>
+      <p data-i18n="e5.d">SaaS operations assistant. Automatic platform promotion and maintenance — growth runs itself.</p>
     </div>
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5.4 20c0-3.8 2.9-6 6.6-6s6.6 2.2 6.6 6"/><path d="M12 4.8v6.4"/></svg></div>
       <h3>OtherMe</h3>
-      <div class="tag">Digital Rights</div>
-      <p>数字版权平台。作品确权、授权、租赁与分账一体完成。</p>
+      <div class="tag" data-i18n="e6.t">Digital Rights</div>
+      <p data-i18n="e6.d">Digital rights platform. Registration, licensing, rental and revenue split in one place.</p>
     </div>
 
     <!-- 03 -->
-    <div class="pg reveal"><span class="n">03</span><span class="t">个人生活与分身</span></div>
+    <div class="pg reveal"><span class="n">03</span><span class="t" data-i18n="g3">Personal Life &amp; Digital Twin</span></div>
 
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="11.6" rx="2"/><path d="M8.6 8V6.4a1.8 1.8 0 0 1 1.8-1.8h3.2a1.8 1.8 0 0 1 1.8 1.8V8"/><path d="M3 13h18"/></svg></div>
-      <h3>何掌柜 Hezhanggui</h3>
-      <div class="tag">Personal Steward</div>
-      <p>智能个人管家。购物、生活、工作、旅游，全场景智能打理。</p>
+      <h3 data-i18n="l1.n">Hezhanggui</h3>
+      <div class="tag" data-i18n="l1.t">Personal Steward</div>
+      <p data-i18n="l1.d">A smart personal steward. Shopping, life, work and travel — every scene handled.</p>
     </div>
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M12 4.2a1.9 1.9 0 1 1 0 3.8"/><path d="M12 8L3.6 15.4h16.8z"/></svg></div>
-      <h3>NVWA 女娲</h3>
-      <div class="tag">AI Stylist</div>
-      <p>AI 装扮专家。一键智能搭配，看中就买，风格越用越准。</p>
+      <h3 data-i18n="l2.n">NVWA</h3>
+      <div class="tag" data-i18n="l2.t">AI Stylist</div>
+      <p data-i18n="l2.d">AI styling expert. One-tap outfit pairing, buy what you like, sharper with every use.</p>
     </div>
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M3.4 17.6l5.6-6.4 3.8 3.6 6-7.6"/><path d="M14.6 6.6h5v5"/></svg></div>
-      <h3>向钱看</h3>
-      <div class="tag">Wealth Automation</div>
-      <p>自动赚钱理财平台。策略、信号与执行自动衔接。</p>
+      <h3 data-i18n="l3.n">Cashflow</h3>
+      <div class="tag" data-i18n="l3.t">Wealth Automation</div>
+      <p data-i18n="l3.d">An automated wealth platform. Strategy, signals and execution chained automatically.</p>
     </div>
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="6.6" r="1.9"/><circle cx="15" cy="6.6" r="1.9"/><circle cx="5.6" cy="11.6" r="1.9"/><circle cx="18.4" cy="11.6" r="1.9"/><path d="M12 20c-3.4 0-5.6-2-5.6-4.4 0-2 2.3-3.2 5.6-3.2s5.6 1.2 5.6 3.2c0 2.4-2.2 4.4-5.6 4.4z"/></svg></div>
-      <h3>恩宠</h3>
-      <div class="tag">Pet · Companion</div>
-      <p>宠物平台。情绪陪伴与价值呼唤，让每只宠物都被认真对待。</p>
+      <h3 data-i18n="l4.n">Encong</h3>
+      <div class="tag" data-i18n="l4.t">Pet · Companion</div>
+      <p data-i18n="l4.d">Pet platform. Emotional companionship and real value — every pet taken seriously.</p>
     </div>
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="3.8" y="3.8" width="6.6" height="6.6" rx="1.4"/><rect x="13.6" y="3.8" width="6.6" height="6.6" rx="1.4"/><rect x="3.8" y="13.6" width="6.6" height="6.6" rx="1.4"/><rect x="13.6" y="13.6" width="6.6" height="6.6" rx="1.4"/></svg></div>
-      <h3>第三空间</h3>
-      <div class="tag">Virtual Life</div>
-      <p>现实与虚拟的生活方式。游戏化世界，承载社交、娱乐与日常。</p>
+      <h3 data-i18n="l5.n">Third Space</h3>
+      <div class="tag" data-i18n="l5.t">Virtual Life</h3>
+      <p data-i18n="l5.d">A lifestyle spanning real and virtual. A game-like world for social, play and daily life.</p>
     </div>
     <div class="p-card reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="8.6" cy="7.8" r="2.9"/><path d="M2.8 19.2c0-3.2 2.6-5.2 5.8-5.2s5.8 2 5.8 5.2"/><circle cx="16.8" cy="9" r="2.2"/><path d="M15.4 19.2c0-2.4 1.4-3.9 3.2-3.9 1.6 0 2.8.9 3.4 2.4"/></svg></div>
-      <h3>克隆分身</h3>
-      <div class="tag">Digital Twin</div>
-      <p>创作另一个全能的自己。把经验、风格与判断力沉淀为永恒分身。</p>
+      <h3 data-i18n="l6.n">CloneMe</h3>
+      <div class="tag" data-i18n="l6.t">Digital Twin</div>
+      <p data-i18n="l6.d">Create another all-capable you. Experience, style and judgment preserved as an eternal twin.</p>
     </div>
 
     <!-- 04 -->
-    <div class="pg reveal"><span class="n">04</span><span class="t">知识与投资</span></div>
+    <div class="pg reveal"><span class="n">04</span><span class="t" data-i18n="g4">Knowledge &amp; Investment</span></div>
 
     <div class="p-card wide reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M5.8 2.8h7.2l5.2 5.2V21.2H5.8z"/><path d="M13 2.8v5.2h5.2"/><path d="M8.6 12.6h6.8M8.6 16h4.6"/></svg></div>
       <h3>PaperMind</h3>
-      <div class="tag">Academic Assistant</div>
-      <p>论文助手。选题、框架、文献、写作与审校全流程陪跑，中英双语输出。</p>
+      <div class="tag" data-i18n="k1.t">Academic Assistant</div>
+      <p data-i18n="k1.d">Paper assistant. Topic, framework, literature, writing and review — bilingual end to end.</p>
     </div>
     <div class="p-card wide reveal">
       <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M3.4 19.6l5.4-6.6 4 3.4 7-9.2"/><circle cx="19.8" cy="7.2" r="1.8"/></svg></div>
       <h3>InvestPilot</h3>
-      <div class="tag">Investment Copilot</div>
-      <p>智能投手。行情研判、策略回测与执行纪律，投资助手全程陪跑。</p>
+      <div class="tag" data-i18n="k2.t">Investment Copilot</div>
+      <p data-i18n="k2.d">Smart investment copilot. Market read, strategy backtests and execution discipline throughout.</p>
     </div>
 
   </div>
 </section>
 
 <div class="stats-band reveal">
-  <div><div class="s-num" data-count="120">0</div><div class="s-lbl">活跃用户 (K+)</div></div>
-  <div><div class="s-num" data-count="21">0</div><div class="s-lbl">AI 产品</div></div>
-  <div><div class="s-num" data-count="4">0</div><div class="s-lbl">全球节点</div></div>
-  <div><div class="s-num" data-count="99.9">0</div><div class="s-lbl">可用性 %</div></div>
+  <div><div class="s-num" data-count="120">0</div><div class="s-lbl" data-i18n="st1">Active Users (K+)</div></div>
+  <div><div class="s-num" data-count="21">0</div><div class="s-lbl" data-i18n="st2">AI Products</div></div>
+  <div><div class="s-num" data-count="4">0</div><div class="s-lbl" data-i18n="st3">Global Nodes</div></div>
+  <div><div class="s-num" data-count="99.9">0</div><div class="s-lbl" data-i18n="st4">Uptime %</div></div>
 </div>
 
 <section id="global">
@@ -517,13 +571,13 @@
     </div>
     <div class="reveal">
       <div class="sec-label">Global</div>
-      <h2 class="sec-title">全球布局<br>本地服务</h2>
-      <p class="sec-desc">从亚洲到北美，从东非到中东——EngAI Group 的算力与服务，覆盖全球主要市场。</p>
+      <h2 class="sec-title"><span data-i18n="gl.t1">Global footprint</span><br><span data-i18n="gl.t2">local service</span></h2>
+      <p class="sec-desc" data-i18n="gl.desc">From Asia to North America, from East Africa to the Middle East — EngAI Group compute and service cover the world's key markets.</p>
       <div class="city-list">
-        <div class="city-row"><div class="city-dot"></div><div class="city-name">上海</div><div class="city-region">亚太总部</div></div>
-        <div class="city-row"><div class="city-dot"></div><div class="city-name">洛杉矶</div><div class="city-region">北美总部</div></div>
-        <div class="city-row"><div class="city-dot"></div><div class="city-name">内罗毕</div><div class="city-region">非洲节点</div></div>
-        <div class="city-row"><div class="city-dot"></div><div class="city-name">新加坡</div><div class="city-region">数据中心</div></div>
+        <div class="city-row"><div class="city-dot"></div><div class="city-name" data-i18n="ct1.n">Shanghai</div><div class="city-region" data-i18n="ct1.r">APAC HQ</div></div>
+        <div class="city-row"><div class="city-dot"></div><div class="city-name" data-i18n="ct2.n">Los Angeles</div><div class="city-region" data-i18n="ct2.r">North America HQ</div></div>
+        <div class="city-row"><div class="city-dot"></div><div class="city-name" data-i18n="ct3.n">Nairobi</div><div class="city-region" data-i18n="ct3.r">Africa Node</div></div>
+        <div class="city-row"><div class="city-dot"></div><div class="city-name" data-i18n="ct4.n">Singapore</div><div class="city-region" data-i18n="ct4.r">Data Center</div></div>
       </div>
     </div>
   </div>
@@ -532,55 +586,495 @@
 <section id="values">
   <div class="sec-head reveal">
     <div class="sec-label">Principles</div>
-    <h2 class="sec-title">我们相信什么</h2>
+    <h2 class="sec-title" data-i18n="vs.title">What we believe</h2>
   </div>
   <div class="values">
-    <div class="v-card reveal"><div class="v-num">01</div><h3>智能普惠</h3><p>AI 不应该是少数人的特权。我们让每一个人、每一家企业，都能用上最强大的智能。</p></div>
-    <div class="v-card reveal"><div class="v-num">02</div><h3>全球视野</h3><p>从第一天起，我们就为全球用户而建。多语言、多区域、多文化——智能无边界。</p></div>
-    <div class="v-card reveal"><div class="v-num">03</div><h3>产品驱动</h3><p>不做炫技的 demo，只做真正解决问题的产品。好用、稳定、可信赖。</p></div>
+    <div class="v-card reveal"><div class="v-num">01</div><h3 data-i18n="v1.t">Intelligence for all</h3><p data-i18n="v1.d">AI should not be a privilege. We bring the most powerful intelligence to every person and every company.</p></div>
+    <div class="v-card reveal"><div class="v-num">02</div><h3 data-i18n="v2.t">Global from day one</h3><p data-i18n="v2.d">Built for users worldwide. Many languages, regions and cultures — intelligence without borders.</p></div>
+    <div class="v-card reveal"><div class="v-num">03</div><h3 data-i18n="v3.t">Product first</h3><p data-i18n="v3.d">No demo tricks. Only products that solve real problems. Usable, stable, trustworthy.</p></div>
   </div>
 </section>
 
 <section id="contact" class="cta">
-  <h2>准备好<br>进入AI时代了吗</h2>
-  <p>加入 EngAI Group，与全球开发者一起构建智能未来。</p>
-  <a href="#" class="btn-red">联系我们 →</a>
+  <h2><span data-i18n="cta.t1">Ready for the</span><br><span data-i18n="cta.t2">AI era?</span></h2>
+  <p data-i18n="cta.desc">Join EngAI Group and build the intelligent future with developers worldwide.</p>
+  <a href="#" class="btn-red" data-i18n="cta.btn">Contact Us →</a>
 </section>
 
 <footer>
   <div class="f-top">
     <div>
       <div class="f-logo"><img src="engai-icon-1024.png" alt="EngAI Group"><span class="wordmark">Eng<span class="ai">AI</span><span class="grp">Group</span></span></div>
-      <p style="color:var(--gray-2);font-size:12.5px;line-height:1.8;margin-top:16px;max-width:280px;">全球 AI 应用集团。一个引擎，无限智能。</p>
+      <p style="color:var(--gray-2);font-size:12.5px;line-height:1.8;margin-top:16px;max-width:280px;" data-i18n="ft.tag">A global AI group. One engine, infinite intelligence.</p>
     </div>
     <div class="f-col">
-      <h4>产品</h4>
-      <a href="#products">内容与视听</a>
-      <a href="#products">企业智能</a>
-      <a href="#products">个人生活</a>
-      <a href="#products">知识与投资</a>
+      <h4 data-i18n="ft.h1">Products</h4>
+      <a href="#products" data-i18n="ft.a1">Media &amp; Audiovisual</a>
+      <a href="#products" data-i18n="ft.a2">Enterprise Intelligence</a>
+      <a href="#products" data-i18n="ft.a3">Personal Life</a>
+      <a href="#products" data-i18n="ft.a4">Knowledge &amp; Investment</a>
     </div>
     <div class="f-col">
-      <h4>公司</h4>
-      <a href="#values">关于我们</a>
-      <a href="#global">全球布局</a>
-      <a href="#contact">联系方式</a>
-      <a href="#">加入我们</a>
+      <h4 data-i18n="ft.h2">Company</h4>
+      <a href="#values" data-i18n="ft.b1">About us</a>
+      <a href="#global" data-i18n="ft.b2">Global footprint</a>
+      <a href="#contact" data-i18n="ft.b3">Contact</a>
+      <a href="#" data-i18n="ft.b4">Careers</a>
     </div>
     <div class="f-col">
-      <h4>法律</h4>
-      <a href="#">隐私政策</a>
-      <a href="#">服务条款</a>
-      <a href="#">版权声明</a>
+      <h4 data-i18n="ft.h3">Legal</h4>
+      <a href="#" data-i18n="ft.c1">Privacy Policy</a>
+      <a href="#" data-i18n="ft.c2">Terms of Service</a>
+      <a href="#" data-i18n="ft.c3">Copyright Notice</a>
     </div>
   </div>
   <div class="f-bottom">
     <div>© 2026 EngAI Group. All rights reserved.</div>
-    <div>Global AI Ecosystem</div>
+    <div data-i18n="ft.right">Global AI Ecosystem</div>
   </div>
 </footer>
 
 <script>
+// ===== i18n =====
+const I18N = {
+  zh: {
+    "nav.products":"产品","nav.global":"全球","nav.values":"理念","nav.contact":"联系","nav.cta":"开始使用",
+    "hero.h1a":"一个引擎","hero.h1b":"无限智能",
+    "hero.desc":"EngAI Group 是全球 AI 集团。从对话到创作，从代理到云——构建下一代智能基础设施。",
+    "hero.tag":"EngAI Group · 全球 AI 生态",
+    "hero.btn1":"探索产品","hero.btn2":"联系我们 →",
+    "hero.line":"<b>21</b> 产品 · <b>4</b> 全球节点 · <b>24×7</b> 全自动运维",
+    "prod.title":"全栈 AI 产品矩阵",
+    "prod.desc":"21 个产品，覆盖影视创作、企业运营、开发工具与个人生活全场景。",
+    "core.eye":"核心产品","core.tag":"企业操作系统 · 7×24",
+    "core.desc":"真正的企业全能助手。全自动运维团队 24 小时在线，覆盖办公、开发、电影、MV、短视频、客服、销售与 OPC 智能员工。",
+    "core.c1":"7×24 全自动运维","core.c2":"办公自动化","core.c3":"应用开发","core.c4":"影视制作",
+    "core.c5":"短视频生产","core.c6":"智能客服","core.c7":"销售拓客","core.c8":"OPC 智能员工",
+    "g1":"内容与视听创作","g2":"企业智能与自动化","g3":"个人生活与分身","g4":"知识与投资",
+    "m3.n":"MV 大师","m3.t":"一键 MV","m3.d":"选歌即出画面，自动卡点与转场，几分钟交付一条完整 MV。",
+    "m1.t":"AI 漫剧 · 影视剧组","m1.d":"AI 漫剧。内置专业影视剧组 AGENT，剧本、分镜到成片全流程自动推进。",
+    "m2.t":"AI 全媒运营","m2.d":"AI 全媒运营团队。内容生产、分发与数据回收，组成一条流水线。",
+    "m4.t":"AI 直播工作室","m4.d":"AI 全能直播平台。数字人开播、脚本、实时互动与多平台分发一体完成。",
+    "m5.t":"自动剪辑","m5.d":"自动剪辑。素材进、成片出，剪辑节奏与转场自动匹配。",
+    "m6.n":"LG 素材平台","m6.t":"免费素材 · 技能","m6.d":"免费素材 SKILL。海量可商用素材与调用技能，随取随用。",
+    "e1.t":"Agent 框架","e1.d":"智能 Agent 框架。把工具、记忆与执行编排成一条可复用的稳定链路。",
+    "e2.n":"LY 运营平台","e2.t":"运营专家","e2.d":"运营专家。活动、投放、增长与复盘的标准化运营台。",
+    "e3.t":"多智能体开发","e3.d":"超强多 AGENT 开发团队。一句话组建团队，并行攻坚复杂工程。",
+    "e4.n":"行家","e4.t":"行业专家","e4.d":"你的行业专家。垂直领域的知识、判断与方案，随问随答。",
+    "e5.t":"SaaS 增长运维","e5.d":"SaaS 运维助手。平台自动推广与运维，增长动作自动跑起来。",
+    "e6.t":"数字版权","e6.d":"数字版权平台。作品确权、授权、租赁与分账一体完成。",
+    "l1.n":"何掌柜","l1.t":"智能管家","l1.d":"智能个人管家。购物、生活、工作、旅游，全场景智能打理。",
+    "l2.n":"女娲","l2.t":"AI 装扮","l2.d":"AI 装扮专家。一键智能搭配，看中就买，风格越用越准。",
+    "l3.n":"向钱看","l3.t":"财富自动化","l3.d":"自动赚钱理财平台。策略、信号与执行自动衔接。",
+    "l4.n":"恩宠","l4.t":"宠物 · 陪伴","l4.d":"宠物平台。情绪陪伴与价值呼唤，让每只宠物都被认真对待。",
+    "l5.n":"第三空间","l5.t":"虚拟生活","l5.d":"现实与虚拟的生活方式。游戏化世界，承载社交、娱乐与日常。",
+    "l6.n":"克隆分身","l6.t":"数字分身","l6.d":"创作另一个全能的自己。把经验、风格与判断力沉淀为永恒分身。",
+    "k1.t":"学术助手","k1.d":"论文助手。选题、框架、文献、写作与审校全流程陪跑，中英双语输出。",
+    "k2.t":"投资副驾","k2.d":"智能投手。行情研判、策略回测与执行纪律，投资助手全程陪跑。",
+    "st1":"活跃用户 (K+)","st2":"AI 产品","st3":"全球节点","st4":"可用性 %",
+    "gl.t1":"全球布局","gl.t2":"本地服务",
+    "gl.desc":"从亚洲到北美，从东非到中东——EngAI Group 的算力与服务覆盖全球主要市场。",
+    "ct1.n":"上海","ct1.r":"亚太总部","ct2.n":"洛杉矶","ct2.r":"北美总部",
+    "ct3.n":"内罗毕","ct3.r":"非洲节点","ct4.n":"新加坡","ct4.r":"数据中心",
+    "vs.title":"我们相信什么",
+    "v1.t":"智能普惠","v1.d":"AI 不应该是少数人的特权。我们让每一个人、每一家企业，都能用上最强大的智能。",
+    "v2.t":"全球视野","v2.d":"从第一天起，我们就为全球用户而建。多语言、多区域、多文化——智能无边界。",
+    "v3.t":"产品驱动","v3.d":"不做炫技的 demo，只做真正解决问题的产品。好用、稳定、可信赖。",
+    "cta.t1":"准备好","cta.t2":"进入 AI 时代了吗",
+    "cta.desc":"加入 EngAI Group，与全球开发者一起构建智能未来。","cta.btn":"联系我们 →",
+    "ft.tag":"全球 AI 集团。一个引擎，无限智能。",
+    "ft.h1":"产品","ft.a1":"内容与视听","ft.a2":"企业智能","ft.a3":"个人生活","ft.a4":"知识与投资",
+    "ft.h2":"公司","ft.b1":"关于我们","ft.b2":"全球布局","ft.b3":"联系方式","ft.b4":"加入我们",
+    "ft.h3":"法律","ft.c1":"隐私政策","ft.c2":"服务条款","ft.c3":"版权声明",
+    "ft.right":"全球 AI 生态"
+  },
+  ja: {
+    "nav.products":"製品","nav.global":"グローバル","nav.values":"理念","nav.contact":"お問い合わせ","nav.cta":"はじめる",
+    "hero.h1a":"一つのエンジン","hero.h1b":"無限の知能",
+    "hero.desc":"EngAI Group はグローバル AI グループです。対話から創作へ、エージェントからクラウドへ——次世代のインテリジェント基盤を構築しています。",
+    "hero.btn1":"製品を見る","hero.btn2":"お問い合わせ →",
+    "hero.tag":"EngAI Group · グローバル AI エコシステム",
+    "hero.line":"<b>21</b> 製品 · <b>4</b> グローバル拠点 · <b>24×7</b> 自律運用",
+    "prod.title":"フルスタック AI 製品マトリクス",
+    "prod.desc":"21 の製品が、映像制作・企業運営・開発ツール・日常生活のすべてをカバーします。",
+    "core.eye":"コア製品","core.tag":"エンタープライズ OS · 7×24",
+    "core.desc":"真の企業オールラウンダー。24 時間 365 日、全自動運用チームがオンライン——オフィス、開発、映画、MV、ショート動画、カスタマーサポート、営業、OPC デジタルスタッフまで。",
+    "core.c1":"24/7 自律運用","core.c2":"オフィス自動化","core.c3":"アプリ開発","core.c4":"映像制作",
+    "core.c5":"ショート動画","core.c6":"カスタマーサポート","core.c7":"営業開拓","core.c8":"OPC デジタルスタッフ",
+    "g1":"メディア・映像制作","g2":"企業インテリジェンスと自動化","g3":"個人の生活とデジタルツイン","g4":"知識と投資",
+    "m3.n":"MV マスター","m3.t":"ワンクリック MV","m3.d":"曲を選ぶだけで映像が出る。ビート同期のカットとトランジションで、数分で完成 MV を納品します。",
+    "m1.t":"AI ドラマ · 撮影クルー","m1.d":"AI コミックドラマ。プロの撮影クルー・エージェントが、脚本・絵コンテ・最終カットまで自動で進めます。",
+    "m2.t":"AI メディア運用","m2.d":"AI 全メディア運用チーム。制作・配信・データ回収を一本のパイプラインに。",
+    "m4.t":"AI ライブスタジオ","m4.d":"オールインワンの AI ライブ配信基盤。デジタルホスト、台本、リアルタイム対話、マルチ配信を一体化。",
+    "m5.t":"自動編集","m5.d":"自動編集。素材を入れると完成カットが出る。テンポとトランジションは自動で合わせます。",
+    "m6.n":"LG アセット","m6.t":"無料素材 · スキル","m6.d":"商用利用可能な無料素材ライブラリと、呼び出せるスキル。必要なものをすぐ使えます。",
+    "e1.t":"エージェント基盤","e1.d":"エージェント・フレームワーク。ツール、記憶、実行を一つの安定したパイプラインに編成します。",
+    "e2.n":"LY オペレーション","e2.t":"運営エキスパート","e2.d":"運営のワークスペース。キャンペーン、広告出稿、成長、振り返りを標準化。",
+    "e3.t":"マルチエージェント開発","e3.d":"強力なマルチエージェント開発チーム。一文でチームを組み、難易度の高い開発を並行して進めます。",
+    "e4.n":"ハンジャ HANGJIA","e4.t":"業界エキスパート","e4.d":"あなたの業界エキスパート。専門領域の知識・判断・提案を、聞けばすぐに。",
+    "e5.t":"SaaS 成長運用","e5.d":"SaaS 運用アシスタント。プラットフォームの自動プロモーションと保守で、成長が自動で回ります。",
+    "e6.t":"デジタル著作権","e6.d":"デジタル著作権プラットフォーム。登録・許諾・レンタル・収益分配を一か所で。",
+    "l1.n":"ホーシャングイ Hezhanggui","l1.t":"パーソナル執事","l1.d":"スマートな個人執事。買い物、暮らし、仕事、旅行まで、あらゆる場面を任せられます。",
+    "l2.n":"NVWA ニュウワ","l2.t":"AI スタイリスト","l2.d":"AI スタイリングの専門家。ワンタップで組み合わせ、気に入ったら購入、使うほど精度が上がります。",
+    "l3.n":"シャンチエンカン","l3.t":"資産自動化","l3.d":"資産運用の自動化プラットフォーム。戦略、シグナル、執行を自動でつなぎます。",
+    "l4.n":"エンチョン","l4.t":"ペット · コンパニオン","l4.d":"ペットプラットフォーム。情緒的な陪伴と確かな価値で、すべてのペットを真剣に扱います。",
+    "l5.n":"サードスペース","l5.t":"バーチャルライフ","l5.d":"現実と仮想をまたぐライフスタイル。ゲーム的な世界が社交・娯楽・日常を支えます。",
+    "l6.n":"クローンミー","l6.t":"デジタルツイン","l6.d":"もう一人の万能な自分を創る。経験、スタイル、判断力を永遠の分身として残します。",
+    "k1.t":"学術アシスタント","k1.d":"論文アシスタント。テーマ、構成、文献、執筆、校正まで、日英バイリンガルで伴走します。",
+    "k2.t":"投資コパイロット","k2.d":"スマート投資アシスタント。相場の読み、戦略のバックテスト、執行の規律まで一貫して伴走。",
+    "st1":"アクティブユーザー (K+)","st2":"AI 製品","st3":"グローバル拠点","st4":"稼働率 %",
+    "gl.t1":"グローバル展開","gl.t2":"ローカルサービス",
+    "gl.desc":"アジアから北米、東アフリカから中東まで——EngAI Group の計算力とサービスは世界の主要市場をカバーします。",
+    "ct1.n":"上海","ct1.r":"アジア太平洋本部","ct2.n":"ロサンゼルス","ct2.r":"北米本部",
+    "ct3.n":"ナイロビ","ct3.r":"アフリカ拠点","ct4.n":"シンガポール","ct4.r":"データセンター",
+    "vs.title":"私たちの信条",
+    "v1.t":"知能をすべての人へ","v1.d":"AI は特権であるべきではありません。最も強力な知能を、すべての人と企業に届けます。",
+    "v2.t":"最初からグローバル","v2.d":"世界のユーザーのために作られています。多言語・多地域・多文化——知能に国境はありません。",
+    "v3.t":"プロダクト・ファースト","v3.d":"デモのためのデモは作りません。本当に課題を解く製品だけを作ります。使いやすく、安定し、信頼できる。",
+    "cta.t1":"AI 時代へ","cta.t2":"踏み出す準備はできたか",
+    "cta.desc":"EngAI Group に参加し、世界中の開発者とともに知能の未来を築きましょう。","cta.btn":"お問い合わせ →",
+    "ft.tag":"グローバル AI グループ。一つのエンジン、無限の知能。",
+    "ft.h1":"製品","ft.a1":"メディア・映像","ft.a2":"企業インテリジェンス","ft.a3":"個人の生活","ft.a4":"知識と投資",
+    "ft.h2":"企業情報","ft.b1":"私たちについて","ft.b2":"グローバル展開","ft.b3":"お問い合わせ","ft.b4":"採用情報",
+    "ft.h3":"法務","ft.c1":"プライバシーポリシー","ft.c2":"利用規約","ft.c3":"著作権表示",
+    "ft.right":"グローバル AI エコシステム"
+  }
+};
+Object.assign(I18N, {
+  ko: {
+    "nav.products":"제품","nav.global":"글로벌","nav.values":"철학","nav.contact":"문의","nav.cta":"시작하기",
+    "hero.h1a":"하나의 엔진","hero.h1b":"무한한 지능",
+    "hero.desc":"EngAI Group은 글로벌 AI 그룹입니다. 대화에서 창작으로, 에이전트에서 클라우드로 — 차세대 지능형 인프라를 구축하고 있습니다.",
+    "hero.btn1":"제품 살펴보기","hero.btn2":"문의하기 →",
+    "hero.tag":"EngAI Group · 글로벌 AI 에코시스템",
+    "hero.line":"<b>21</b> 제품 · <b>4</b> 글로벌 거점 · <b>24×7</b> 자율 운영",
+    "prod.title":"풀스택 AI 제품 매트릭스",
+    "prod.desc":"21개 제품이 미디어 제작, 기업 운영, 개발 도구, 일상 생활을 모두 아우릅니다.",
+    "core.eye":"핵심 제품","core.tag":"엔터프라이즈 OS · 7×24",
+    "core.desc":"진짜 기업 올라운더. 24시간 자동 운영 팀이 상시 가동 — 사무, 개발, 영화, MV, 숏폼, 고객 상담, 영업, OPC 디지털 직원까지.",
+    "core.c1":"24/7 자율 운영","core.c2":"사무 자동화","core.c3":"앱 개발","core.c4":"영상 제작",
+    "core.c5":"숏폼 제작","core.c6":"고객 상담","core.c7":"영업 확장","core.c8":"OPC 디지털 직원",
+    "g1":"미디어·영상 제작","g2":"기업 인텔리전스·자동화","g3":"개인 생활·디지털 트윈","g4":"지식·투자",
+    "m3.n":"MV 마스터","m3.t":"원클릭 MV","m3.d":"곡을 고르면 영상이 나옵니다. 비트에 맞춘 컷과 전환으로 몇 분 만에 완성된 MV를.",
+    "m1.t":"AI 드라마 · 촬영 팀","m1.d":"AI 코믹 드라마. 전문 촬영 팀 에이전트가 대본, 스토리보드, 최종 편집까지 자동으로 진행합니다.",
+    "m2.t":"AI 미디어 운영","m2.d":"AI 전미디어 운영 팀. 제작, 배포, 데이터 회수를 하나의 파이프라인으로.",
+    "m4.t":"AI 라이브 스튜디오","m4.d":"올인원 AI 라이브 플랫폼. 디지털 호스트, 대본, 실시간 소통, 멀티 플랫폼 배포까지 한 번에.",
+    "m5.t":"자동 편집","m5.d":"자동 편집. 소재를 넣으면 완성본이 나옵니다. 리듬과 전환은 자동으로 맞춰집니다.",
+    "m6.n":"LG 에셋","m6.t":"무료 소재 · 스킬","m6.d":"상업적 사용이 가능한 무료 소재 라이브러리와 호출형 스킬. 필요한 것을 바로 쓰세요.",
+    "e1.t":"에이전트 하네스","e1.d":"에이전트 프레임워크. 도구, 기억, 실행을 하나의 안정적인 파이프라인으로 엮습니다.",
+    "e2.n":"LY 오퍼레이션","e2.t":"운영 전문가","e2.d":"운영 워크스페이스. 캠페인, 광고 집행, 성장, 리뷰를 표준화합니다.",
+    "e3.t":"멀티 에이전트 개발","e3.d":"강력한 멀티 에이전트 개발 팀. 한 문장으로 팀을 꾸리고 어려운 개발을 병렬로 해냅니다.",
+    "e4.n":"HANGJIA","e4.t":"업종 전문가","e4.d":"당신의 업종 전문가. 수직 영역의 지식, 판단, 제안을 묻는 즉시.",
+    "e5.t":"SaaS 성장 운영","e5.d":"SaaS 운영 어시스턴트. 플랫폼 자동 홍보와 유지보수로 성장이 스스로 돌아갑니다.",
+    "e6.t":"디지털 저작권","e6.d":"디지털 저작권 플랫폼. 등록, 라이선스, 대여, 수익 분배를 한곳에서.",
+    "l1.n":"허장궤이","l1.t":"퍼스널 스튜어드","l1.d":"똑똑한 개인 집사. 쇼핑, 생활, 업무, 여행까지 모든 장면을 맡깁니다.",
+    "l2.n":"NVWA","l2.t":"AI 스타일리스트","l2.d":"AI 스타일링 전문가. 한 번의 터치로 코디, 마음에 들면 구매, 쓸수록 정확해집니다.",
+    "l3.n":"샹치엔칸","l3.t":"자산 자동화","l3.d":"자산 자동화 플랫폼. 전략, 시그널, 실행이 자동으로 연결됩니다.",
+    "l4.n":"엔총","l4.t":"반려동물 · 동반","l4.d":"반려동물 플랫폼. 정서적 동반과 확실한 가치로 모든 반려동물을 진지하게 대합니다.",
+    "l5.n":"서드 스페이스","l5.t":"가상 생활","l5.d":"현실과 가상을 넘나드는 라이프스타일. 게임 같은 세계가 소셜, 놀이, 일상을 담습니다.",
+    "l6.n":"클론미","l6.t":"디지털 트윈","l6.d":"또 하나의 만능인 나를 만듭니다. 경험, 스타일, 판단력을 영원한 분신으로 남깁니다.",
+    "k1.t":"학술 어시스턴트","k1.d":"논문 어시스턴트. 주제, 구조, 문헌, 집필, 교정까지 한영 이중으로 동행합니다.",
+    "k2.t":"투자 코파일럿","k2.d":"스마트 투자 어시스턴트. 시장 판단, 전략 백테스트, 실행 규율까지 전 과정 동행.",
+    "st1":"활성 사용자 (K+)","st2":"AI 제품","st3":"글로벌 거점","st4":"가동률 %",
+    "gl.t1":"글로벌 확장","gl.t2":"현지 서비스",
+    "gl.desc":"아시아에서 북미로, 동아프리카에서 중동까지 — EngAI Group의 컴퓨팅과 서비스가 세계 주요 시장을 덮습니다.",
+    "ct1.n":"상하이","ct1.r":"아시아태평양 본부","ct2.n":"로스앤젤레스","ct2.r":"북미 본부",
+    "ct3.n":"나이로비","ct3.r":"아프리카 거점","ct4.n":"싱가포르","ct4.r":"데이터센터",
+    "vs.title":"우리가 믿는 것",
+    "v1.t":"지능을 모두에게","v1.d":"AI는 특권이어서는 안 됩니다. 가장 강력한 지능을 모든 사람과 기업에 전합니다.",
+    "v2.t":"처음부터 글로벌","v2.d":"전 세계 사용자를 위해 만들어졌습니다. 다언어, 다지역, 다문화 — 지능에 국경은 없습니다.",
+    "v3.t":"제품 우선","v3.d":"데모용 데모는 만들지 않습니다. 실제 문제를 해결하는 제품만. 쓰기 쉽고, 안정적이고, 신뢰할 수 있게.",
+    "cta.t1":"AI 시대로","cta.t2":"나아갈 준비가 되셨나요",
+    "cta.desc":"EngAI Group과 함께 전 세계 개발자와 지능의 미래를 만드세요.","cta.btn":"문의하기 →",
+    "ft.tag":"글로벌 AI 그룹. 하나의 엔진, 무한한 지능.",
+    "ft.h1":"제품","ft.a1":"미디어·영상","ft.a2":"기업 인텔리전스","ft.a3":"개인 생활","ft.a4":"지식·투자",
+    "ft.h2":"회사","ft.b1":"회사 소개","ft.b2":"글로벌 확장","ft.b3":"문의","ft.b4":"채용",
+    "ft.h3":"법무","ft.c1":"개인정보 처리방침","ft.c2":"이용약관","ft.c3":"저작권 고지",
+    "ft.right":"글로벌 AI 에코시스템"
+  },
+  es: {
+    "nav.products":"Productos","nav.global":"Global","nav.values":"Filosofía","nav.contact":"Contacto","nav.cta":"Empezar",
+    "hero.h1a":"Un motor","hero.h1b":"inteligencia infinita",
+    "hero.desc":"EngAI Group es un grupo global de IA. De la conversación a la creación, de los agentes a la nube: estamos construyendo la próxima infraestructura inteligente.",
+    "hero.btn1":"Ver productos","hero.btn2":"Contáctanos →",
+    "hero.tag":"EngAI Group · Ecosistema global de IA",
+    "hero.line":"<b>21</b> productos · <b>4</b> nodos globales · <b>24×7</b> operación autónoma",
+    "prod.title":"Matriz de productos IA de pila completa",
+    "prod.desc":"21 productos para creación audiovisual, operaciones empresariales, herramientas de desarrollo y vida cotidiana.",
+    "core.eye":"Producto central","core.tag":"SO empresarial · 7×24",
+    "core.desc":"El todoterreno empresarial. Un equipo de operaciones totalmente automatizado, 24/7 — oficina, desarrollo, cine, MV, video corto, atención al cliente, ventas y personal digital OPC.",
+    "core.c1":"24/7 Operación autónoma","core.c2":"Automatización de oficina","core.c3":"Desarrollo de apps","core.c4":"Producción audiovisual",
+    "core.c5":"Video corto","core.c6":"Atención al cliente","core.c7":"Crecimiento de ventas","core.c8":"Personal digital OPC",
+    "g1":"Creación audiovisual","g2":"Inteligencia y automatización empresarial","g3":"Vida personal y gemelo digital","g4":"Conocimiento e inversión",
+    "m3.n":"MV Master","m3.t":"MV en un clic","m3.d":"Elige una canción y obtén las imágenes. Cortes y transiciones sincronizados entregan un MV completo en minutos.",
+    "m1.t":"Drama IA · Equipo de rodaje","m1.d":"Drama cómico con IA. Un agente de equipo de rodaje profesional lleva guion, storyboard y montaje final de principio a fin.",
+    "m2.t":"Operaciones multimedia IA","m2.d":"Equipo de operaciones multimedia con IA. Producción, distribución y retorno de datos en un solo flujo.",
+    "m4.t":"Estudio de directo IA","m4.d":"Plataforma integral de directo con IA: presentador digital, guiones, interacción en tiempo real y distribución multiplataforma.",
+    "m5.t":"Edición automática","m5.d":"Edición automática. Entra el material, sale el montaje: ritmo y transiciones ajustados solos.",
+    "m6.n":"LG Assets","m6.t":"Recursos gratis · Skill","m6.d":"Biblioteca de recursos libres de uso comercial y una skill invocable. Toma lo que necesitas y úsalo.",
+    "e1.t":"Framework de agentes","e1.d":"El framework de agentes. Herramientas, memoria y ejecución orquestadas en un canal estable y reutilizable.",
+    "e2.n":"LY Ops","e2.t":"Experto en operaciones","e2.d":"El espacio de operaciones. Campañas, compra de medios, crecimiento y revisión, estandarizados.",
+    "e3.t":"Desarrollo multiagente","e3.d":"Un equipo de desarrollo multiagente potente. Una frase arma el equipo y ataca la ingeniería dura en paralelo.",
+    "e4.n":"HANGJIA","e4.t":"Experto sectorial","e4.d":"Tu experto de sector. Conocimiento, criterio y propuestas verticales, a demanda.",
+    "e5.t":"Operación de crecimiento SaaS","e5.d":"Asistente de operaciones SaaS. Promoción y mantenimiento automáticos de la plataforma: el crecimiento corre solo.",
+    "e6.t":"Derechos digitales","e6.d":"Plataforma de derechos digitales. Registro, licencias, alquiler y reparto de ingresos en un lugar.",
+    "l1.n":"Hezhanggui","l1.t":"Mayordomo personal","l1.d":"Un mayordomo personal inteligente. Compras, vida, trabajo y viajes: todo resuelto.",
+    "l2.n":"NVWA","l2.t":"Estilista IA","l2.d":"Experta en estilismo con IA. Combinaciones con un toque, compra lo que te gusta, más precisa cada vez.",
+    "l3.n":"Cashflow","l3.t":"Automatización patrimonial","l3.d":"Plataforma patrimonial automatizada. Estrategia, señales y ejecución encadenadas solas.",
+    "l4.n":"Encong","l4.t":"Mascotas · Compañía","l4.d":"Plataforma de mascotas. Compañía emocional y valor real: cada mascota tomada en serio.",
+    "l5.n":"Third Space","l5.t":"Vida virtual","l5.d":"Un estilo de vida entre lo real y lo virtual. Un mundo de juego para socializar, jugar y vivir.",
+    "l6.n":"CloneMe","l6.t":"Gemelo digital","l6.d":"Crea otro tú todoterreno. Experiencia, estilo y criterio preservados como un gemelo eterno.",
+    "k1.t":"Asistente académico","k1.d":"Asistente de tesis. Tema, estructura, bibliografía, redacción y revisión, bilingüe de principio a fin.",
+    "k2.t":"Copiloto de inversión","k2.d":"Copiloto de inversión inteligente. Lectura de mercado, backtesting y disciplina de ejecución en todo el proceso.",
+    "st1":"Usuarios activos (K+)","st2":"Productos IA","st3":"Nodos globales","st4":"Disponibilidad %",
+    "gl.t1":"Presencia global","gl.t2":"Servicio local",
+    "gl.desc":"De Asia a Norteamérica, de África Oriental a Oriente Medio: la capacidad y el servicio de EngAI Group cubren los mercados clave.",
+    "ct1.n":"Shanghái","ct1.r":"Sede APAC","ct2.n":"Los Ángeles","ct2.r":"Sede Norteamérica",
+    "ct3.n":"Nairobi","ct3.r":"Nodo África","ct4.n":"Singapur","ct4.r":"Centro de datos",
+    "vs.title":"Lo que creemos",
+    "v1.t":"Inteligencia para todos","v1.d":"La IA no debería ser un privilegio. Llevamos la inteligencia más potente a cada persona y empresa.",
+    "v2.t":"Global desde el día uno","v2.d":"Creado para usuarios de todo el mundo. Muchos idiomas, regiones y culturas: inteligencia sin fronteras.",
+    "v3.t":"Producto primero","v3.d":"Sin trucos de demo. Solo productos que resuelven problemas reales. Usables, estables, fiables.",
+    "cta.t1":"¿Listo para la","cta.t2":"era de la IA?",
+    "cta.desc":"Únete a EngAI Group y construye el futuro inteligente con desarrolladores de todo el mundo.","cta.btn":"Contáctanos →",
+    "ft.tag":"Un grupo global de IA. Un motor, inteligencia infinita.",
+    "ft.h1":"Productos","ft.a1":"Creación audiovisual","ft.a2":"Inteligencia empresarial","ft.a3":"Vida personal","ft.a4":"Conocimiento e inversión",
+    "ft.h2":"Empresa","ft.b1":"Sobre nosotros","ft.b2":"Presencia global","ft.b3":"Contacto","ft.b4":"Empleo",
+    "ft.h3":"Legal","ft.c1":"Privacidad","ft.c2":"Términos del servicio","ft.c3":"Aviso de copyright",
+    "ft.right":"Ecosistema global de IA"
+  },
+  fr: {
+    "nav.products":"Produits","nav.global":"Global","nav.values":"Philosophie","nav.contact":"Contact","nav.cta":"Commencer",
+    "hero.h1a":"Un moteur","hero.h1b":"intelligence infinie",
+    "hero.desc":"EngAI Group est un groupe mondial d'IA. De la conversation à la création, des agents au cloud — nous construisons l'infrastructure intelligente de demain.",
+    "hero.btn1":"Voir les produits","hero.btn2":"Nous contacter →",
+    "hero.tag":"EngAI Group · Écosystème IA mondial",
+    "hero.line":"<b>21</b> produits · <b>4</b> sites mondiaux · <b>24×7</b> opérations autonomes",
+    "prod.title":"Matrice de produits IA full-stack",
+    "prod.desc":"21 produits pour la création audiovisuelle, les opérations d'entreprise, les outils de développement et la vie quotidienne.",
+    "core.eye":"Produit phare","core.tag":"OS d'entreprise · 7×24",
+    "core.desc":"Le couteau suisse de l'entreprise. Une équipe d'opérations entièrement automatisée, 24h/24 — bureau, développement, cinéma, MV, vidéo courte, service client, ventes et personnel numérique OPC.",
+    "core.c1":"24/7 Opérations autonomes","core.c2":"Automatisation du bureau","core.c3":"Développement d'apps","core.c4":"Production audiovisuelle",
+    "core.c5":"Vidéo courte","core.c6":"Service client","core.c7":"Croissance commerciale","core.c8":"Personnel numérique OPC",
+    "g1":"Création audiovisuelle","g2":"Intelligence et automatisation d'entreprise","g3":"Vie personnelle et jumeau numérique","g4":"Savoir et investissement",
+    "m3.n":"MV Master","m3.t":"MV en un clic","m3.d":"Choisissez une chanson, obtenez les images. Coupes et transitions synchronisées livrent un MV complet en quelques minutes.",
+    "m1.t":"Drama IA · Équipe de tournage","m1.d":"Drama comics en IA. Un agent d'équipe de tournage professionnel gère script, storyboard et montage final de bout en bout.",
+    "m2.t":"Opérations médias IA","m2.d":"Équipe d'opérations médias en IA. Production, diffusion et retour de données dans un seul flux.",
+    "m4.t":"Studio live IA","m4.d":"Plateforme live tout-en-un avec IA : présentateur numérique, scripts, interaction en temps réel et diffusion multiplateforme.",
+    "m5.t":"Montage automatique","m5.d":"Montage automatique. Les rushes entrent, le montage sort : rythme et transitions ajustés seuls.",
+    "m6.n":"LG Assets","m6.t":"Ressources gratuites · Skill","m6.d":"Bibliothèque de ressources libres de droits commerciaux et une skill appelable. Prenez ce qu'il faut, utilisez-le.",
+    "e1.t":"Framework d'agents","e1.d":"Le framework d'agents. Outils, mémoire et exécution orchestrés dans un canal stable et réutilisable.",
+    "e2.n":"LY Ops","e2.t":"Expert en opérations","e2.d":"L'espace des opérations. Campagnes, achat média, croissance et bilans, standardisés.",
+    "e3.t":"Développement multi-agents","e3.d":"Une équipe de développement multi-agents puissante. Une phrase monte l'équipe et attaque l'ingénierie complexe en parallèle.",
+    "e4.n":"HANGJIA","e4.t":"Expert sectoriel","e4.d":"Votre expert de secteur. Connaissance, jugement et propositions métier, à la demande.",
+    "e5.t":"Opérations de croissance SaaS","e5.d":"Assistant d'opérations SaaS. Promotion et maintenance automatiques de la plateforme : la croissance tourne seule.",
+    "e6.t":"Droits numériques","e6.d":"Plateforme de droits numériques. Enregistrement, licences, location et partage des revenus au même endroit.",
+    "l1.n":"Hezhanggui","l1.t":"Majordome personnel","l1.d":"Un majordome personnel intelligent. Achats, vie, travail et voyages : tout est géré.",
+    "l2.n":"NVWA","l2.t":"Styliste IA","l2.d":"Experte en stylisme IA. Tenues en un geste, achetez ce qui plaît, toujours plus juste à l'usage.",
+    "l3.n":"Cashflow","l3.t":"Automatisation du patrimoine","l3.d":"Plateforme patrimoniale automatisée. Stratégie, signaux et exécution enchaînés seuls.",
+    "l4.n":"Encong","l4.t":"Animaux · Compagnie","l4.d":"Plateforme pour animaux. Compagnie émotionnelle et valeur réelle : chaque animal pris au sérieux.",
+    "l5.n":"Third Space","l5.t":"Vie virtuelle","l5.d":"Un art de vivre entre réel et virtuel. Un monde ludique pour socialiser, jouer et vivre.",
+    "l6.n":"CloneMe","l6.t":"Jumeau numérique","l6.d":"Créez un autre vous, polyvalent. Expérience, style et jugement conservés comme un jumeau éternel.",
+    "k1.t":"Assistant académique","k1.d":"Assistant de thèse. Sujet, structure, bibliographie, rédaction et relecture, bilingue de bout en bout.",
+    "k2.t":"Copilote d'investissement","k2.d":"Copilote d'investissement intelligent. Lecture de marché, backtests et discipline d'exécution tout du long.",
+    "st1":"Utilisateurs actifs (K+)","st2":"Produits IA","st3":"Sites mondiaux","st4":"Disponibilité %",
+    "gl.t1":"Présence mondiale","gl.t2":"Service local",
+    "gl.desc":"De l'Asie à l'Amérique du Nord, de l'Afrique de l'Est au Moyen-Orient : la puissance et le service d'EngAI Group couvrent les marchés clés.",
+    "ct1.n":"Shanghai","ct1.r":"Siège APAC","ct2.n":"Los Angeles","ct2.r":"Siège Amérique du Nord",
+    "ct3.n":"Nairobi","ct3.r":"Site Afrique","ct4.n":"Singapour","ct4.r":"Centre de données",
+    "vs.title":"Ce que nous croyons",
+    "v1.t":"L'intelligence pour tous","v1.d":"L'IA ne doit pas être un privilège. Nous apportons l'intelligence la plus puissante à chaque personne et chaque entreprise.",
+    "v2.t":"Mondial dès le premier jour","v2.d":"Conçu pour les utilisateurs du monde entier. Beaucoup de langues, de régions et de cultures : l'intelligence sans frontières.",
+    "v3.t":"Le produit d'abord","v3.d":"Pas de démo spectaculaire. Seulement des produits qui résolvent de vrais problèmes. Utilisables, stables, fiables.",
+    "cta.t1":"Prêt pour","cta.t2":"l'ère de l'IA ?",
+    "cta.desc":"Rejoignez EngAI Group et construisez le futur intelligent avec des développeurs du monde entier.","cta.btn":"Nous contacter →",
+    "ft.tag":"Un groupe mondial d'IA. Un moteur, une intelligence infinie.",
+    "ft.h1":"Produits","ft.a1":"Création audiovisuelle","ft.a2":"Intelligence d'entreprise","ft.a3":"Vie personnelle","ft.a4":"Savoir et investissement",
+    "ft.h2":"Entreprise","ft.b1":"À propos","ft.b2":"Présence mondiale","ft.b3":"Contact","ft.b4":"Carrières",
+    "ft.h3":"Mentions légales","ft.c1":"Confidentialité","ft.c2":"Conditions d'utilisation","ft.c3":"Droits d'auteur",
+    "ft.right":"Écosystème IA mondial"
+  },
+  de: {
+    "nav.products":"Produkte","nav.global":"Global","nav.values":"Prinzipien","nav.contact":"Kontakt","nav.cta":"Loslegen",
+    "hero.h1a":"Eine Engine","hero.h1b":"unendliche Intelligenz",
+    "hero.desc":"EngAI Group ist eine globale KI-Gruppe. Vom Gespräch zur Kreation, von Agenten zur Cloud — wir bauen die intelligente Infrastruktur der nächsten Generation.",
+    "hero.btn1":"Produkte ansehen","hero.btn2":"Kontakt →",
+    "hero.tag":"EngAI Group · Globales KI-Ökosystem",
+    "hero.line":"<b>21</b> Produkte · <b>4</b> globale Standorte · <b>24×7</b> autonomer Betrieb",
+    "prod.title":"Vollständige KI-Produktmatrix",
+    "prod.desc":"21 Produkte für Medienproduktion, Unternehmensbetrieb, Entwicklerwerkzeuge und Alltag.",
+    "core.eye":"Kernprodukt","core.tag":"Enterprise-OS · 7×24",
+    "core.desc":"Der Alleskönner fürs Unternehmen. Ein vollautomatisiertes Betriebsteam, 24/7 online — Büro, Entwicklung, Film, MV, Kurzvideo, Kundenservice, Vertrieb und OPC-Digitalmitarbeiter.",
+    "core.c1":"24/7 Autonomer Betrieb","core.c2":"Büro-Automatisierung","core.c3":"App-Entwicklung","core.c4":"Filmproduktion",
+    "core.c5":"Kurzvideo","core.c6":"Kundenservice","core.c7":"Vertriebswachstum","core.c8":"OPC-Digitalmitarbeiter",
+    "g1":"Medien & audiovisuelle Produktion","g2":"Unternehmensintelligenz & Automatisierung","g3":"Privatleben & digitaler Zwilling","g4":"Wissen & Investment",
+    "m3.n":"MV Master","m3.t":"MV mit einem Klick","m3.d":"Song wählen, Bilder bekommen. Beat-genaue Schnitte und Übergänge liefern in Minuten ein fertiges MV.",
+    "m1.t":"KI-Drama · Filmcrew","m1.d":"KI-Comic-Drama. Ein professioneller Filmcrew-Agent übernimmt Drehbuch, Storyboard und finale Montage von Anfang bis Ende.",
+    "m2.t":"KI-Medienbetrieb","m2.d":"KI-Team für Medienbetrieb. Produktion, Distribution und Datenrückfluss in einer Pipeline.",
+    "m4.t":"KI-Livestudio","m4.d":"All-in-one-KI-Liveplattform: digitaler Moderator, Skripte, Echtzeit-Interaktion und Multiplattform-Distribution.",
+    "m5.t":"Automatischer Schnitt","m5.d":"Automatischer Schnitt. Material rein, fertiger Cut raus — Tempo und Übergänge passen sich selbst an.",
+    "m6.n":"LG Assets","m6.t":"Gratis-Material · Skill","m6.d":"Kostenlose, kommerziell nutzbare Materialbibliothek plus aufrufbarer Skill. Nehmen und sofort nutzen.",
+    "e1.t":"Agent-Framework","e1.d":"Das Agent-Framework. Werkzeuge, Gedächtnis und Ausführung zu einer stabilen, wiederverwendbaren Pipeline orchestriert.",
+    "e2.n":"LY Ops","e2.t":"Operations-Experte","e2.d":"Der Operations-Arbeitsplatz. Kampagnen, Mediaeinkauf, Wachstum und Reviews, standardisiert.",
+    "e3.t":"Multi-Agent-Entwicklung","e3.d":"Ein starkes Multi-Agent-Entwicklungsteam. Ein Satz baut das Team, das harte Engineering läuft parallel.",
+    "e4.n":"HANGJIA","e4.t":"Branchenexperte","e4.d":"Ihr Branchenexperte. Fachwissen, Urteil und Vorschläge aus der Vertikale, auf Abruf.",
+    "e5.t":"SaaS-Wachstumsbetrieb","e5.d":"SaaS-Betriebsassistent. Automatische Promotion und Wartung der Plattform — Wachstum läuft von selbst.",
+    "e6.t":"Digitale Rechte","e6.d":"Plattform für digitale Rechte. Registrierung, Lizenzierung, Vermietung und Erlösverteilung an einem Ort.",
+    "l1.n":"Hezhanggui","l1.t":"Persönlicher Steward","l1.d":"Ein kluger persönlicher Butler. Einkauf, Leben, Arbeit und Reisen — alles übernommen.",
+    "l2.n":"NVWA","l2.t":"KI-Stylistin","l2.d":"KI-Styling-Expertin. Outfits auf einen Tipp, kaufen was gefällt, mit jeder Nutzung präziser.",
+    "l3.n":"Cashflow","l3.t":"Vermögensautomatisierung","l3.d":"Automatisierte Vermögensplattform. Strategie, Signale und Ausführung automatisch verkettet.",
+    "l4.n":"Encong","l4.t":"Haustiere · Begleitung","l4.d":"Haustierplattform. Emotionale Begleitung und echter Wert: jedes Tier wird ernst genommen.",
+    "l5.n":"Third Space","l5.t":"Virtuelles Leben","l5.d":"Ein Lebensstil zwischen Realität und Virtualität. Eine spielerische Welt für Social, Spiel und Alltag.",
+    "l6.n":"CloneMe","l6.t":"Digitaler Zwilling","l6.d":"Erschaffe ein zweites, vielseitiges Ich. Erfahrung, Stil und Urteil als ewiger Zwilling bewahrt.",
+    "k1.t":"Akademischer Assistent","k1.d":"Assistent für wissenschaftliche Arbeiten. Thema, Struktur, Literatur, Schreiben und Prüfung — zweisprachig.",
+    "k2.t":"Investment-Copilot","k2.d":"Intelligenter Investment-Copilot. Marktlage, Strategie-Backtests und Ausführungsdisziplin durchgehend.",
+    "st1":"Aktive Nutzer (K+)","st2":"KI-Produkte","st3":"Globale Standorte","st4":"Verfügbarkeit %",
+    "gl.t1":"Globale Präsenz","gl.t2":"Lokaler Service",
+    "gl.desc":"Von Asien nach Nordamerika, von Ostafrika in den Nahen Osten — Rechenleistung und Service von EngAI Group decken die Schlüsselmärkte.",
+    "ct1.n":"Shanghai","ct1.r":"APAC-Zentrale","ct2.n":"Los Angeles","ct2.r":"Nordamerika-Zentrale",
+    "ct3.n":"Nairobi","ct3.r":"Afrika-Standort","ct4.n":"Singapur","ct4.r":"Rechenzentrum",
+    "vs.title":"Was wir glauben",
+    "v1.t":"Intelligenz für alle","v1.d":"KI darf kein Privileg sein. Wir bringen die stärkste Intelligenz zu jedem Menschen und jedem Unternehmen.",
+    "v2.t":"Global ab Tag eins","v2.d":"Für Nutzer weltweit gebaut. Viele Sprachen, Regionen und Kulturen — Intelligenz ohne Grenzen.",
+    "v3.t":"Produkt zuerst","v3.d":"Keine Demo-Tricks. Nur Produkte, die echte Probleme lösen. Nutzbar, stabil, verlässlich.",
+    "cta.t1":"Bereit für das","cta.t2":"KI-Zeitalter?",
+    "cta.desc":"Werden Sie Teil von EngAI Group und bauen Sie die intelligente Zukunft mit Entwicklern weltweit.","cta.btn":"Kontakt →",
+    "ft.tag":"Eine globale KI-Gruppe. Eine Engine, unendliche Intelligenz.",
+    "ft.h1":"Produkte","ft.a1":"Medien & AV","ft.a2":"Unternehmensintelligenz","ft.a3":"Privatleben","ft.a4":"Wissen & Investment",
+    "ft.h2":"Unternehmen","ft.b1":"Über uns","ft.b2":"Globale Präsenz","ft.b3":"Kontakt","ft.b4":"Karriere",
+    "ft.h3":"Rechtliches","ft.c1":"Datenschutz","ft.c2":"Nutzungsbedingungen","ft.c3":"Urheberrechtshinweis",
+    "ft.right":"Globales KI-Ökosystem"
+  },
+  ru: {
+    "nav.products":"Продукты","nav.global":"Глобально","nav.values":"Принципы","nav.contact":"Контакты","nav.cta":"Начать",
+    "hero.h1a":"Один движок","hero.h1b":"бесконечный интеллект",
+    "hero.desc":"EngAI Group — глобальная ИИ-группа. От диалога к творчеству, от агентов к облаку — мы строим интеллектуальную инфраструктуру следующего поколения.",
+    "hero.btn1":"Смотреть продукты","hero.btn2":"Связаться →",
+    "hero.tag":"EngAI Group · Глобальная экосистема ИИ",
+    "hero.line":"<b>21</b> продукт · <b>4</b> глобальных узла · <b>24×7</b> автономная работа",
+    "prod.title":"Полная матрица ИИ-продуктов",
+    "prod.desc":"21 продукт для медиапроизводства, работы предприятий, инструментов разработки и повседневной жизни.",
+    "core.eye":"Ключевой продукт","core.tag":"Enterprise OS · 7×24",
+    "core.desc":"Универсальный помощник для бизнеса. Полностью автоматизированная команда эксплуатации онлайн 24/7 — офис, разработка, кино, MV, короткие видео, поддержка, продажи и цифровые сотрудники OPC.",
+    "core.c1":"24/7 автономная работа","core.c2":"Автоматизация офиса","core.c3":"Разработка приложений","core.c4":"Кинопроизводство",
+    "core.c5":"Короткие видео","core.c6":"Поддержка клиентов","core.c7":"Рост продаж","core.c8":"Цифровые сотрудники OPC",
+    "g1":"Медиа и аудиовизуальное творчество","g2":"Корпоративный интеллект и автоматизация","g3":"Личная жизнь и цифровой двойник","g4":"Знания и инвестиции",
+    "m3.n":"MV Master","m3.t":"MV в один клик","m3.d":"Выберите песню — получите картинку. Склейки и переходы в такт дают готовый MV за минуты.",
+    "m1.t":"ИИ-драма · Съёмочная группа","m1.d":"ИИ-комикс-драма. Встроенный агент съёмочной группы ведёт сценарий, раскадровку и финальный монтаж от начала до конца.",
+    "m2.t":"ИИ-медиаоперации","m2.d":"ИИ-команда медиаопераций. Производство, дистрибуция и сбор данных в одном потоке.",
+    "m4.t":"ИИ-live-студия","m4.d":"Все-в-одном ИИ-платформа прямых эфиров: цифровой ведущий, сценарии, взаимодействие в реальном времени и мультиплатформенная дистрибуция.",
+    "m5.t":"Автомонтаж","m5.d":"Автоматический монтаж. Материал на входе, готовый ролик на выходе — темп и переходы подбираются сами.",
+    "m6.n":"LG Assets","m6.t":"Бесплатные материалы · Skill","m6.d":"Бесплатная библиотека материалов для коммерческого использования и вызываемый навык. Берёте и сразу применяете.",
+    "e1.t":"Каркас агентов","e1.d":"Каркас агентов. Инструменты, память и исполнение собраны в один устойчивый переиспользуемый контур.",
+    "e2.n":"LY Ops","e2.t":"Эксперт по операциям","e2.d":"Рабочее место операций. Кампании, закупка медиа, рост и разборы — по стандарту.",
+    "e3.t":"Мультиагентная разработка","e3.d":"Мощная мультиагентная команда разработки. Одна фраза собирает команду и параллельно берёт сложную инженерию.",
+    "e4.n":"HANGJIA","e4.t":"Отраслевой эксперт","e4.d":"Ваш отраслевой эксперт. Знание, суждение и решения по вертикали — по запросу.",
+    "e5.t":"Рост и эксплуатация SaaS","e5.d":"Ассистент эксплуатации SaaS. Автоматическое продвижение и обслуживание платформы — рост идёт сам.",
+    "e6.t":"Цифровые права","e6.d":"Платформа цифровых прав. Регистрация, лицензирование, аренда и распределение дохода в одном месте.",
+    "l1.n":"Hezhanggui","l1.t":"Личный управляющий","l1.d":"Умный личный дворецкий. Покупки, быт, работа и путешествия — всё под контролем.",
+    "l2.n":"NVWA","l2.t":"ИИ-стилист","l2.d":"ИИ-эксперт по стилю. Образы в одно касание, покупайте что нравится, точнее с каждым разом.",
+    "l3.n":"Cashflow","l3.t":"Автоматизация капитала","l3.d":"Автоматизированная платформа капитала. Стратегия, сигналы и исполнение связаны сами.",
+    "l4.n":"Encong","l4.t":"Питомцы · Забота","l4.d":"Платформа питомцев. Эмоциональная поддержка и реальная ценность: каждый питомец важен.",
+    "l5.n":"Third Space","l5.t":"Виртуальная жизнь","l5.d":"Стиль жизни между реальным и виртуальным. Игровой мир для общения, досуга и быта.",
+    "l6.n":"CloneMe","l6.t":"Цифровой двойник","l6.d":"Создайте второго всеспособного себя. Опыт, стиль и суждение сохраняются как вечный двойник.",
+    "k1.t":"Академический ассистент","k1.d":"Помощник по научным работам. Тема, структура, литература, письмо и вычитка — на двух языках.",
+    "k2.t":"Инвест-копилот","k2.d":"Умный инвест-копилот. Оценка рынка, бэктесты стратегий и дисциплина исполнения на всём пути.",
+    "st1":"Активные пользователи (K+)","st2":"ИИ-продукты","st3":"Глобальные узлы","st4":"Доступность %",
+    "gl.t1":"Глобальное присутствие","gl.t2":"Локальный сервис",
+    "gl.desc":"От Азии до Северной Америки, от Восточной Африки до Ближнего Востока — мощности и сервис EngAI Group покрывают ключевые рынки.",
+    "ct1.n":"Шанхай","ct1.r":"Штаб-квартира APAC","ct2.n":"Лос-Анджелес","ct2.r":"Штаб-квартира Северной Америки",
+    "ct3.n":"Найроби","ct3.r":"Узел Африки","ct4.n":"Сингапур","ct4.r":"Дата-центр",
+    "vs.title":"Во что мы верим",
+    "v1.t":"Интеллект для всех","v1.d":"ИИ не должен быть привилегией. Мы даём самый мощный интеллект каждому человеку и каждой компании.",
+    "v2.t":"Глобально с первого дня","v2.d":"Создано для пользователей по всему миру. Много языков, регионов и культур — интеллект без границ.",
+    "v3.t":"Продукт прежде всего","v3.d":"Никаких демо-трюков. Только продукты, решающие реальные задачи. Удобные, стабильные, надёжные.",
+    "cta.t1":"Готовы к","cta.t2":"эпохе ИИ?",
+    "cta.desc":"Присоединяйтесь к EngAI Group и стройте интеллектуальное будущее вместе с разработчиками мира.","cta.btn":"Связаться →",
+    "ft.tag":"Глобальная ИИ-группа. Один движок, бесконечный интеллект.",
+    "ft.h1":"Продукты","ft.a1":"Медиа и AV","ft.a2":"Корпоративный интеллект","ft.a3":"Личная жизнь","ft.a4":"Знания и инвестиции",
+    "ft.h2":"Компания","ft.b1":"О нас","ft.b2":"Глобальное присутствие","ft.b3":"Контакты","ft.b4":"Карьера",
+    "ft.h3":"Правовое","ft.c1":"Конфиденциальность","ft.c2":"Условия использования","ft.c3":"Уведомление об авторских правах",
+    "ft.right":"Глобальная экосистема ИИ"
+  }
+});
+
+const META = {
+  en:{t:"EngAI Group — Global AI Ecosystem",l:"en",c:"EN"},
+  zh:{t:"EngAI Group — 全球 AI 集团",l:"zh-CN",c:"ZH"},
+  ja:{t:"EngAI Group — グローバル AI エコシステム",l:"ja",c:"JA"},
+  ko:{t:"EngAI Group — 글로벌 AI 에코시스템",l:"ko",c:"KO"},
+  es:{t:"EngAI Group — Ecosistema global de IA",l:"es",c:"ES"},
+  fr:{t:"EngAI Group — Écosystème IA mondial",l:"fr",c:"FR"},
+  de:{t:"EngAI Group — Globales KI-Ökosystem",l:"de",c:"DE"},
+  ru:{t:"EngAI Group — Глобальная экосистема ИИ",l:"ru",c:"RU"}
+};
+
+const LANGNAMES = {
+  en:{en:"English",zh:"Chinese",ja:"Japanese",ko:"Korean",es:"Spanish",fr:"French",de:"German",ru:"Russian"},
+  zh:{en:"英语",zh:"中文",ja:"日语",ko:"韩语",es:"西班牙语",fr:"法语",de:"德语",ru:"俄语"},
+  ja:{en:"英語",zh:"中国語",ja:"日本語",ko:"韓国語",es:"スペイン語",fr:"フランス語",de:"ドイツ語",ru:"ロシア語"},
+  ko:{en:"영어",zh:"중국어",ja:"일본어",ko:"한국어",es:"스페인어",fr:"프랑스어",de:"독일어",ru:"러시아어"},
+  es:{en:"Inglés",zh:"Chino",ja:"Japonés",ko:"Coreano",es:"Español",fr:"Francés",de:"Alemán",ru:"Ruso"},
+  fr:{en:"Anglais",zh:"Chinois",ja:"Japonais",ko:"Coréen",es:"Espagnol",fr:"Français",de:"Allemand",ru:"Russe"},
+  de:{en:"Englisch",zh:"Chinesisch",ja:"Japanisch",ko:"Koreanisch",es:"Spanisch",fr:"Französisch",de:"Deutsch",ru:"Russisch"},
+  ru:{en:"Английский",zh:"Китайский",ja:"Японский",ko:"Корейский",es:"Испанский",fr:"Французский",de:"Немецкий",ru:"Русский"}
+};
+
+const EN_TEXT = new Map();
+document.querySelectorAll("[data-i18n]").forEach(el => EN_TEXT.set(el.dataset.i18n, el.innerHTML));
+
+function setLang(lang){
+  if(!META[lang]) lang = "en";
+  const meta = META[lang];
+  document.documentElement.lang = meta.l;
+  document.title = meta.t;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    const v = (I18N[lang] && I18N[lang][k]) || EN_TEXT.get(k);
+    if(v !== undefined) el.innerHTML = v;
+  });
+  const cur = document.getElementById("langCur");
+  if(cur) cur.textContent = meta.c;
+  const names = LANGNAMES[lang] || LANGNAMES.en;
+  document.querySelectorAll("#langMenu button").forEach(b => {
+    b.classList.toggle("on", b.dataset.lang === lang);
+    const nm = b.querySelector(".nm");
+    if(nm && names[b.dataset.lang]) nm.textContent = names[b.dataset.lang];
+  });
+  const desc = document.querySelector('meta[name="description"]');
+  const dtext = (I18N[lang] && I18N[lang]["hero.desc"]) || EN_TEXT.get("hero.desc");
+  if(desc && dtext) desc.setAttribute("content", dtext.replace(/<[^>]+>/g, ""));
+  try { localStorage.setItem("engai-lang", lang); } catch(e) {}
+}
+
+const langWrap = document.getElementById("lang");
+const langBtn = document.getElementById("langBtn");
+if(langBtn){
+  langBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    const open = langWrap.classList.toggle("open");
+    langBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.querySelectorAll("#langMenu button").forEach(b => {
+    b.addEventListener("click", () => { setLang(b.dataset.lang); langWrap.classList.remove("open"); });
+  });
+  document.addEventListener("click", () => langWrap.classList.remove("open"));
+  document.addEventListener("keydown", e => { if(e.key === "Escape") langWrap.classList.remove("open"); });
+}
+
+let startLang = "";
+try {
+  const qp = new URLSearchParams(location.search).get("lang");
+  const saved = localStorage.getItem("engai-lang");
+  if(qp && META[qp]) startLang = qp;
+  else if(saved && META[saved]) startLang = saved;
+  else {
+    const code = (navigator.language || "en").toLowerCase().slice(0, 2);
+    startLang = META[code] ? code : "en";
+  }
+} catch(e) { startLang = "en"; }
+setLang(startLang || "en");
+
 // ===== Starfield + flowing particles =====
 const canvas = document.getElementById('bg-canvas');
 const ctx = canvas.getContext('2d');
